@@ -1,0 +1,24 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: pg-guard-demo
+    environment:
+      POSTGRES_DB: shop
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      # 5433 on the host avoids clashing with a locally installed PostgreSQL.
+      - "5433:5432"
+    volumes:
+      - ./docker/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+      - pg-guard-data:/var/lib/postgresql/data
+    healthcheck:
+      # TCP check: the entrypoint's temporary init server listens on the socket only, so this
+      # stays unhealthy until init.sql has finished and the real server is up.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d shop"]
+      interval: 2s
+      timeout: 3s
+      retries: 60
+
+volumes:
+  pg-guard-data:
