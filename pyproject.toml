@@ -6,7 +6,7 @@ readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.12"
-authors = [{ name = "pg-guard-mcp contributors" }]
+authors = [{ name = "Itai Magdasi" }]
 keywords = ["mcp", "model-context-protocol", "postgresql", "sql", "security", "llm", "agents"]
 classifiers = [
     "Development Status :: 4 - Beta",
