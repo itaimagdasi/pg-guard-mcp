@@ -122,7 +122,7 @@ blocked columns, read from `pg_attribute` and cached for 60 seconds, so `SELECT 
 Requirements: Python 3.12+, Docker, and [uv](https://docs.astral.sh/uv/) (or plain `pip`).
 
 ```bash
-git clone <your-fork-url> pg-guard-mcp
+git clone https://github.com/itaimagdasi/pg-guard-mcp.git
 cd pg-guard-mcp
 
 # PostgreSQL 16 on localhost:5433 with ~110k rows of demo data and planted problems
@@ -326,6 +326,8 @@ The audit log on stderr records each call:
 
 ## Development
 
+The project has 190 automated tests, including 5 that run against a live PostgreSQL database.
+
 ```bash
 uv sync
 uv run ruff check .
@@ -358,4 +360,4 @@ Remove the demo database and its volume with `docker compose down -v`.
 
 ## License
 
-MIT
+[MIT](LICENSE)
